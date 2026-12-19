@@ -1,0 +1,201 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Kategori menu resmi Sudut Kota Coffee & Space",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "slug": { "type": "string", "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "group": { "type": "string", "enum": ["minuman", "makanan", "snack"] },
+        "description": { "type": "string", "maxLength": 300 },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "group", "sortOrder", "isActive", "updatedAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Produk makanan, minuman, atau snack pada katalog Sudut Kota",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "categoryId": { "type": "string", "maxLength": 80 },
+        "categoryName": { "type": "string", "maxLength": 80 },
+        "group": { "type": "string", "enum": ["minuman", "makanan", "snack"] },
+        "subGroup": { "type": "string", "maxLength": 80 },
+        "price": { "type": "number" },
+        "priceMax": { "type": "number" },
+        "description": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "available": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "isSpicy": { "type": "boolean" },
+        "isSignature": { "type": "boolean" },
+        "tempOptions": { "type": "array" },
+        "noteTag": { "type": "string", "maxLength": 160 },
+        "sambalSelectable": { "type": "boolean" },
+        "milkAddonSelectable": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "categoryId", "categoryName", "group", "price", "available", "sortOrder", "updatedAt"]
+    },
+    "GalleryPhoto": {
+      "title": "GalleryPhoto",
+      "description": "Foto ruang, suasana, produk, dan lembar menu resmi cafe",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "caption": { "type": "string", "maxLength": 300 },
+        "category": { "type": "string", "enum": ["ruang", "menu", "suasana", "poster"] },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "imageUrl", "sortOrder", "createdAt"]
+    },
+    "CafeSettings": {
+      "title": "CafeSettings",
+      "description": "Informasi umum cafe, alamat, kontak, dan jam operasional",
+      "type": "object",
+      "properties": {
+        "cafeName": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "aboutTitle": { "type": "string", "maxLength": 160 },
+        "aboutStory": { "type": "string", "maxLength": 1500 },
+        "address": { "type": "string", "maxLength": 300 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "instagram": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 120 },
+        "mapsUrl": { "type": "string", "maxLength": 400 },
+        "openingHoursText": { "type": "string", "maxLength": 400 },
+        "serviceNote": { "type": "string", "maxLength": 300 },
+        "tableCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["cafeName", "tagline", "address", "openingHoursText", "tableCount", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pesanan pelanggan maupun transaksi kasir (POS)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "maxLength": 24 },
+        "source": { "type": "string", "enum": ["pelanggan", "kasir"] },
+        "orderType": { "type": "string", "enum": ["dine_in", "take_away"] },
+        "tableNumber": { "type": "string", "maxLength": 20 },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["tunai", "qris", "transfer", "bayar_di_kasir"] },
+        "paymentStatus": { "type": "string", "enum": ["belum_bayar", "lunas"] },
+        "cashReceived": { "type": "number" },
+        "changeAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["menunggu", "diproses", "siap", "selesai", "dibatalkan"] },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "orderNumber", "source", "orderType", "tableNumber", "customerName",
+        "items", "subtotal", "discountAmount", "total", "paymentMethod",
+        "paymentStatus", "cashReceived", "changeAmount", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "OrderContact": {
+      "title": "OrderContact",
+      "description": "Data kontak pelanggan terisolasi (hanya dapat dibaca admin/staf)",
+      "type": "object",
+      "properties": {
+        "customerPhone": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerPhone", "createdAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Akun staf atau admin yang memiliki akses ke dashboard dan POS",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["owner", "admin", "kasir"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "createdAt"]
+    },
+    "AdminLockSecret": {
+      "title": "AdminLockSecret",
+      "description": "Hash sandi kunci cepat kasir/admin (hanya dapat dibaca & diubah oleh admin)",
+      "type": "object",
+      "properties": {
+        "salt": { "type": "string", "maxLength": 128 },
+        "hash": { "type": "string", "maxLength": 256 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 160 }
+      },
+      "required": ["salt", "hash", "updatedAt", "updatedBy"]
+    },
+    "MenuMetaState": {
+      "title": "MenuMetaState",
+      "description": "Status sinkronisasi awal katalog menu resmi",
+      "type": "object",
+      "properties": {
+        "catalogInitialized": { "type": "boolean" },
+        "itemCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["catalogInitialized", "itemCount", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Daftar kategori menu yang tampil di halaman pelanggan dan POS"
+    },
+    "/menuItems/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Daftar seluruh menu resmi Sudut Kota"
+    },
+    "/gallery/{photoId}": {
+      "schema": { "$ref": "#/entities/GalleryPhoto" },
+      "description": "Koleksi galeri foto ruang dan sajian cafe"
+    },
+    "/settings/cafe": {
+      "schema": { "$ref": "#/entities/CafeSettings" },
+      "description": "Pengaturan profil cafe, lokasi, kontak, dan jam buka"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Data pesanan pelanggan & transaksi kasir"
+    },
+    "/orders/{orderId}/private/contact": {
+      "schema": { "$ref": "#/entities/OrderContact" },
+      "description": "Nomor WhatsApp/telepon pelanggan (terisolasi dari publik)"
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Daftar hak akses admin dan kasir"
+    },
+    "/adminSecrets/posLock": {
+      "schema": { "$ref": "#/entities/AdminLockSecret" },
+      "description": "Kredensial ter-hash untuk kunci layar POS/Admin"
+    },
+    "/menuMeta/state": {
+      "schema": { "$ref": "#/entities/MenuMetaState" },
+      "description": "Metadata sinkronisasi katalog"
+    }
+  }
+}
